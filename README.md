@@ -1,20 +1,20 @@
 # CiDiff
 
-Awesome differ for CI build logs
+Compare CI build logs while accounting for lines that move or change. This fork of [labri-progress/cidiff](https://github.com/labri-progress/cidiff) adds a versioned JSON report and an OpenCode skill for base-versus-PR triage.
 
 ## Installation
 
 ### From source
 
-Clone and compile the repository.
+Clone the fork and build it with Java 21.
 
 ```bash
-git clone https://github.com/labri-progress/cidiff.git
+git clone https://github.com/AaravJuneja/cidiff.git
 cd cidiff
 ./gradlew build
 ```
 
-You'll have a binary in the folder `cidiff/build/install/cidiff/bin/`.
+The launcher is at `build/install/cidiff-shadow/bin/cidiff`. Run it directly or add its directory to `PATH`.
 
 ## Usage
 
@@ -45,6 +45,10 @@ The command writes one JSON object to stdout:
 Line numbers are 1-based positions in the original files, even when the parser skips blank lines. Each change appears once, and a missing side is `null`. Change types are `ADDED`, `DELETED`, `UPDATED`, `MOVED_UNCHANGED`, and `MOVED_UPDATED`. The report sorts by old line (or new line for additions), then by old line, new line, and type. Missing lines sort last when breaking ties.
 
 A successful comparison exits with status 0 even when there are changes. Use structured test reports for test verdicts. If a comparison takes too long, strip timestamps and ANSI color codes without removing lines, then run `diff -a -U0` on the normalized logs as a faster fallback.
+
+### OpenCode skill
+
+The bundled [`cidiff` skill](.opencode/skills/cidiff/SKILL.md) uses `JSON_V1` to triage base-versus-PR CI failures and cite the original log lines. Mention `@cidiff` in OpenCode. To use it from other repositories, copy the `cidiff` skill directory into `~/.config/opencode/skills/` and put the fork's `cidiff` launcher on `PATH`.
 
 # Citation
 
