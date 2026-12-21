@@ -6,7 +6,7 @@ Compare CI build logs while accounting for lines that move or change. This fork 
 
 ### From source
 
-Clone the fork and build it with Java 21.
+Install JDK 27, then clone and build the fork. The launcher and JAR require Java 27 or newer.
 
 ```bash
 git clone https://github.com/AaravJuneja/cidiff.git

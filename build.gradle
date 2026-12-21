@@ -16,6 +16,7 @@ dependencies {
 	implementation 'com.github.mpkorstanje:simmetrics-core:4.1.1'
 	implementation 'com.github.spullara.mustache.java:compiler:0.9.14'
 	implementation 'org.kohsuke:github-api:1.330'
+	// GitHub API uses Jackson 2 packages; Jackson 3 cannot replace them.
 	implementation platform('com.fasterxml.jackson:jackson-bom:2.23.1')
 
 	constraints {
@@ -32,7 +33,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(27)
 
 tasks.named('test', Test) {
 	useJUnitPlatform()

@@ -9,15 +9,15 @@ import java.util.function.Function;
 
 public enum Metric {
 
-	LOGSIM((leftLine, rightLine, qgramMinSim) -> logsim(leftLine, rightLine, qgramMinSim)),
-	EQUALITY((leftLine, rightLine, qgramMinSim) -> leftLine.equals(rightLine) ? 1.0 : 0.0),
-	JARO_WINKLER((line, line2, qgramMinSim) -> (double) StringMetrics.jaroWinkler().compare(line, line2)),
-	LEVENSHTEIN((line, line2, qgramMinSim) -> (double) StringMetrics.levenshtein().compare(line, line2)),
-	COSINE((line, line2, qgramMinSim) -> (double) StringMetrics.cosineSimilarity().compare(line, line2)),
-	MONGE_ELKMAN((line, line2, qgramMinSim) -> (double) StringMetrics.mongeElkan().compare(line, line2)),
-	SMITH_WATERMAN((line, line2, qgramMinSim) -> (double) StringMetrics.smithWaterman().compare(line, line2)),
-	JACCARD((line, line2, qgramMinSim) -> (double) StringMetrics.generalizedJaccard().compare(line, line2)),
-	DRAINSIM((leftLine, rightLine, qgramMinSim) -> drainsim(leftLine, rightLine));
+	LOGSIM(Metric::logsim),
+	EQUALITY((leftLine, rightLine, _) -> leftLine.equals(rightLine) ? 1.0 : 0.0),
+	JARO_WINKLER((line, line2, _) -> (double) StringMetrics.jaroWinkler().compare(line, line2)),
+	LEVENSHTEIN((line, line2, _) -> (double) StringMetrics.levenshtein().compare(line, line2)),
+	COSINE((line, line2, _) -> (double) StringMetrics.cosineSimilarity().compare(line, line2)),
+	MONGE_ELKMAN((line, line2, _) -> (double) StringMetrics.mongeElkan().compare(line, line2)),
+	SMITH_WATERMAN((line, line2, _) -> (double) StringMetrics.smithWaterman().compare(line, line2)),
+	JACCARD((line, line2, _) -> (double) StringMetrics.generalizedJaccard().compare(line, line2)),
+	DRAINSIM((leftLine, rightLine, _) -> drainsim(leftLine, rightLine));
 
 	private final TriFunction<String, String, Double, Double> function;
 
