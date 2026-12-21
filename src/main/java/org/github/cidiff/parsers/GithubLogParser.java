@@ -28,6 +28,9 @@ public final class GithubLogParser implements LogParser {
 			for (String line; (line = br.readLine()) != null;) {
 				lineNumber++;
 				Matcher m = TIMESTAMP_AND_CONTENT_REGEXP.matcher(line);
+				if (lineNumber == 1 && line.startsWith("\uFEFF")) {
+					m.region(1, line.length());
+				}
 				if (m.matches()) {
 					// String timestamp = m.group(1) == null ? "" : m.group(1);
 					String content = ANSI_COLOR_REGEXP.matcher(m.group(2)).replaceAll("");
