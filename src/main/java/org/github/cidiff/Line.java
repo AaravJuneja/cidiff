@@ -13,25 +13,35 @@ import java.util.Objects;
 public class Line {
 
 	private int index;
+	private final int lineNumber;
 	private final String raw;
 	private final String value;
 	private final long hash;
 
 	/**
-	 * @param index the index of the line in the log file, 0-indexed
+	 * @param index the offset in the parsed log, 0-indexed
 	 * @param raw   the raw content of the line (the exact string written in the file)
 	 * @param value the useful information of the line
 	 * @param hash  the hash of the raw content
 	 */
 	public Line(int index, String raw, String value, long hash) {
+		this(index, index + 1, raw, value, hash);
+	}
+
+	public Line(int index, int lineNumber, String raw, String value) {
+		this(index, lineNumber, raw, value, raw.hashCode());
+	}
+
+	private Line(int index, int lineNumber, String raw, String value, long hash) {
 		this.index = index;
+		this.lineNumber = lineNumber;
 		this.raw = raw;
 		this.value = value;
 		this.hash = hash;
 	}
 
 	/**
-	 * @param index the index of the line in the log file, 0-indexed
+	 * @param index the offset in the parsed log, 0-indexed
 	 * @param raw   the raw content of the line (the exact string written in the file)
 	 */
 	public Line(int index, String raw) {
@@ -39,7 +49,7 @@ public class Line {
 	}
 
 	/**
-	 * @param index the index of the line in the log file, 0-indexed
+	 * @param index the offset in the parsed log, 0-indexed
 	 * @param raw   the raw content of the line (the exact string written in the file)
 	 * @param value the useful information of the line
 	 */
@@ -69,7 +79,7 @@ public class Line {
 	}
 
 	/**
-	 * @return the index of the line, 0-indexed
+	 * @return the current zero-based offset used by the matcher or display
 	 */
 	public int index() {
 		return index;
@@ -77,6 +87,11 @@ public class Line {
 
 	public void setIndex(int index) {
 		this.index = index;
+	}
+
+	/** @return the physical line number in the source file, starting at 1 */
+	public int lineNumber() {
+		return lineNumber;
 	}
 
 	public String raw() {

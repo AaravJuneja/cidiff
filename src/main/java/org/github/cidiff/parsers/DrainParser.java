@@ -35,13 +35,13 @@ public class DrainParser implements LogParser {
 		try (BufferedReader br = new BufferedReader(new FileReader(file))) {
 			int lineNumber = 0;
 			for (String line; (line = br.readLine()) != null; ) {
+				lineNumber++;
 				Matcher m = TIMESTAMP_AND_CONTENT_REGEXP.matcher(line);
 				if (m.matches()) {
 					// String timestamp = m.group(1) == null ? "" : m.group(1);
 					String content = ANSI_COLOR_REGEXP.matcher(m.group(2)).replaceAll("");
 					if (!options.skipEmptyLines() || !content.isBlank()) {
-						lines.add(new Line(lineNumber, line, content));
-						lineNumber++;
+						lines.add(new Line(lines.size(), lineNumber, line, content));
 					}
 				}
 			}
@@ -58,7 +58,7 @@ public class DrainParser implements LogParser {
 						return new B(a.origin, String.join(" ", a.cluster.logTemplate));
 					}
 				})
-				.map(b -> new Line(b.origin.index(), b.origin.raw(), b.template))
+				.map(b -> new Line(b.origin.index(), b.origin.lineNumber(), b.origin.raw(), b.template))
 				.toList();
 	}
 

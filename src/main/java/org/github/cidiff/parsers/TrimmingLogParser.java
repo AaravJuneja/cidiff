@@ -21,10 +21,10 @@ public final class TrimmingLogParser implements LogParser {
 		try (BufferedReader br = new BufferedReader(new FileReader(file))) {
 			int lineNumber = 0;
 			for (String line; (line = br.readLine()) != null; ) {
+				lineNumber++;
 				final String value = line.substring(Math.min(options.parserDefaultTrim(), line.length()));
 				if (!options.skipEmptyLines() || !value.isBlank()) {
-					log.add(new Line(lineNumber, line, value));
-					lineNumber++;
+					log.add(new Line(log.size(), lineNumber, line, value));
 				}
 			}
 		} catch (IOException e) {

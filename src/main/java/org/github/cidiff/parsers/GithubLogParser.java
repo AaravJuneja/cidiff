@@ -26,13 +26,13 @@ public final class GithubLogParser implements LogParser {
 		try (BufferedReader br = new BufferedReader(new FileReader(file))) {
 			int lineNumber = 0;
 			for (String line; (line = br.readLine()) != null;) {
+				lineNumber++;
 				Matcher m = TIMESTAMP_AND_CONTENT_REGEXP.matcher(line);
 				if (m.matches()) {
 					// String timestamp = m.group(1) == null ? "" : m.group(1);
 					String content = ANSI_COLOR_REGEXP.matcher(m.group(2)).replaceAll("");
 					if (!options.skipEmptyLines() || !content.isBlank()) {
-						log.add(new Line(lineNumber, line, content));
-						lineNumber++;
+						log.add(new Line(log.size(), lineNumber, line, content));
 					}
 				}
 			}
